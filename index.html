@@ -28,6 +28,7 @@
   <!-- MSAL Libraries -->
   <script src="https://alcdn.msauth.net/browser/2.37.0/js/msal-browser.min.js" defer></script>
   <script src="./msalConfig.js" defer></script>
+  <script src="./main.js" defer></script>
 
   <style>
     :root {
@@ -121,38 +122,11 @@
     <img id="brand-logo" src="/assets/4.svg" alt="VerifySkunk Logo" />
     <h1>Welcome to VerifySkunk</h1>
     <p>Secure login powered by Microsoft Entra ID and MSAL.js</p>
-    <button onclick="signIn()">🔐 Sign In</button>
-    <button onclick="signOut()">🚪 Sign Out</button>
+    <button id="sign-in" type="button" disabled>Sign In</button>
+    <button id="sign-out" type="button" disabled>Sign Out</button><p id="auth-status" role="status" aria-live="polite"></p>
   </main>
 
-  <script>
-    window.onload = () => {
-      const logo = document.getElementById("brand-logo");
-      if (logo && typeof msalConfig !== 'undefined' && msalConfig?.brand?.logoUrl) {
-        logo.src = msalConfig.brand.logoUrl;
-      }
 
-      if (!window.msalInstance) {
-        console.warn("⚠️ MSAL instance not yet initialized.");
-      }
-    };
-
-    const signIn = () => {
-      if (window.msalInstance) {
-        msalInstance.loginRedirect();
-      } else {
-        alert("Authentication library not loaded.");
-      }
-    };
-
-    const signOut = () => {
-      if (window.msalInstance) {
-        msalInstance.logoutRedirect();
-      } else {
-        alert("Logout failed. Try refreshing the page.");
-      }
-    };
-  </script>
 
   <noscript>
     <style>
