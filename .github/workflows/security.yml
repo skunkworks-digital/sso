@@ -11,4 +11,4 @@ jobs:
         with:
           node-version: '22'
       - run: node --check main.js && node --check msalConfig.js
-      - run: node --test tests/security.test.cjs
+      - run: node --test tests/*.test.cjs
